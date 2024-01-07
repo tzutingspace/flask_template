@@ -34,15 +34,30 @@
 6. src/routes.py 
 ~~7. src/utils.py (小型專案, 原文作者用一個 file)~~
 
-### 其他
-- Setting up a SQL lite database, with Flask SQL Alchemy ORM and Flask Migration Tool.
-- examples:
+### 其他後續設定
+1. Setting up a SQL lite database, with Flask SQL Alchemy ORM and Flask Migration Tool.
+- env 設定:
     ```
     .env
     SQLALCHEMY_DATABASE_URI_DEV = 'sqlite:///database.db'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     ```
+- 新增 config for 不同環境(開發狀態 or 正式環境)
+    - src/config/dev_config.py
+    - src/config/production_config.py
+    - src/config/config.py
+
+- 設定 src/init.py (server 主要設定的地方) 和 app.py (start server 的 endpoint)
+
+- 這是建立 SQLite 的步驟：
+    - In your terminal type following commands to create your database file:
+
+    1. `flask db init` → Create instance and migrations folders
+    2. `flask db migrate -m "inital commit"` → Creates the database.db file in the instance folder
+    3. `flask db upgrade` → Creates the user tables and other tables based on the schema specified in the models.
 
 
 #### Reference:
 - [Flask API Folder Guide 2023](https://ashleyalexjacob.medium.com/flask-api-folder-guide-2023-6fd56fe38c00)
+- [Github Repo](https://github.com/AshleyAlexJacob/Flask-API-Folder-Guide-2023)
+- [flask migrate 教學](https://github.com/twtrubiks/Flask-Migrate-Tutorial)
