@@ -34,13 +34,14 @@
 6. src/routes.py 
 ~~7. src/utils.py (小型專案, 原文作者用一個 file)~~
 
-
-
-
-
-
-
-
+### 其他
+- Setting up a SQL lite database, with Flask SQL Alchemy ORM and Flask Migration Tool.
+- examples:
+    ```
+    .env
+    SQLALCHEMY_DATABASE_URI_DEV = 'sqlite:///database.db'
+    SQLALCHEMY_TRACK_MODIFICATIONS = False
+    ```
 
 
 #### Reference:
