@@ -31,3 +31,8 @@ migrate = Migrate(app, db)
 
 # import models to let the migrate tool know
 from src.models.user_model import User
+
+# import api blueprint to register it with app
+from src.routes import api
+
+app.register_blueprint(api, url_prefix="/v1/api")
